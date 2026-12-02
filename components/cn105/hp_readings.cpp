@@ -105,7 +105,14 @@ void CN105Climate::getPowerFromResponsePacket() {
             : STAGE_MAP[0];  // default to "IDLE" when no prior value exists
     }
 
-    auto sub_mode_opt = cn105_protocol::lookup_value_opt(SUB_MODE_MAP, SUB_MODE, 6, data[3]);
+    // data[3] is a bitmask. Bit 0x01 is the filter reminder and can stay set for
+    // weeks (upstream #758). When another bit is set, drop 0x01 so 0x03 still maps
+    // to DEFROST and 0x05 to PREHEAT. A bare 0x01 stays WARMUP.
+    uint8_t sub_mode_byte = data[3];
+    if (sub_mode_byte & 0xFE) {
+        sub_mode_byte = static_cast<uint8_t>(sub_mode_byte & 0xFE);
+    }
+    auto sub_mode_opt = cn105_protocol::lookup_value_opt(SUB_MODE_MAP, SUB_MODE, 6, sub_mode_byte);
     if (sub_mode_opt) {
         receivedSettings.sub_mode = *sub_mode_opt;
     } else {

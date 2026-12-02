@@ -212,7 +212,7 @@ struct wantedHeatpumpSettings : heatpumpSettings {
     bool hasChanged = false;
     bool hasBeenSent = false;
     uint8_t nb_deffered_requests = 0;
-    long lastChange = 0;
+    uint32_t lastChange = 0;   // millis(); unsigned so the delta is wrap-safe
 
     void resetSettings() {
         heatpumpSettings::resetSettings();
@@ -334,7 +334,7 @@ struct heatpumpRunStates {
 struct wantedHeatpumpRunStates : heatpumpRunStates {
     bool hasChanged = false;
     bool hasBeenSent = false;
-    long lastChange = 0;
+    uint32_t lastChange = 0;   // millis(); unsigned so the delta is wrap-safe
     // One-shot: the buzzer command carries no state and is never read back.
     bool buzzer = false;
 

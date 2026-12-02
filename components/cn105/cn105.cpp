@@ -464,17 +464,17 @@ void CN105Climate::reconnectUART() {
 
 void CN105Climate::reconnectIfConnectionLost() {
 
-    long reconnectTimeMs = CUSTOM_MILLIS - this->lastReconnectTimeMs;
+    uint32_t reconnectTimeMs = CUSTOM_MILLIS - this->lastReconnectTimeMs;
 
     if (reconnectTimeMs < this->update_interval_) {
         return;
     }
 
     if (!this->isHeatpumpConnectionActive()) {
-        long connectTimeMs = CUSTOM_MILLIS - this->lastConnectRqTimeMs;
+        uint32_t connectTimeMs = CUSTOM_MILLIS - this->lastConnectRqTimeMs;
         if (connectTimeMs > this->update_interval_) {
-            long lrTimeMs = CUSTOM_MILLIS - this->lastResponseMs;
-            ESP_LOGW(TAG, "Heatpump has not replied for %ld s", lrTimeMs / 1000);
+            uint32_t lrTimeMs = CUSTOM_MILLIS - this->lastResponseMs;
+            ESP_LOGW(TAG, "Heatpump has not replied for %lu s", (unsigned long)(lrTimeMs / 1000));
             ESP_LOGI(TAG, "We think Heatpump is not connected anymore..");
             this->reconnectUART();
         }
@@ -483,7 +483,7 @@ void CN105Climate::reconnectIfConnectionLost() {
 
 
 bool CN105Climate::isHeatpumpConnectionActive() {
-    long lrTimeMs = CUSTOM_MILLIS - this->lastResponseMs;
+    uint32_t lrTimeMs = CUSTOM_MILLIS - this->lastResponseMs;
 
     // if (lrTimeMs > MAX_DELAY_RESPONSE_FACTOR * this->update_interval_) {
     //     ESP_LOGV(TAG, "Heatpump has not replied for %ld s", lrTimeMs / 1000);

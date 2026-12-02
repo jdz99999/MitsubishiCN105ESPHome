@@ -210,9 +210,13 @@ void CN105Climate::getPowerFromResponsePacket() {
         }
 
         // Sub-mode is received on a separate packet from the normal status
-        // data, so refresh and publish the climate action immediately.
+        // data, so refresh the climate action now, and publish only if it
+        // actually changed (e.g. into or out of DEFROSTING).
+        const auto previous_action = this->action;
         this->updateAction();
-        this->publish_state();
+        if (this->action != previous_action) {
+            this->publish_state();
+        }
     }
     if (this->Auto_sub_mode_sensor_ != nullptr && (!this->currentSettings.auto_sub_mode || strcmp(receivedSettings.auto_sub_mode, this->currentSettings.auto_sub_mode) != 0)) {
         this->currentSettings.auto_sub_mode = receivedSettings.auto_sub_mode;

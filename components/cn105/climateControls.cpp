@@ -1,5 +1,6 @@
 #include "cn105.h"
 #include "Globals.h"
+#include "esphome/core/version.h"
 
 #include <algorithm>
 #include <cmath>
@@ -16,7 +17,7 @@ void CN105Climate::checkPendingWantedSettings() {
         return;
     }
 
-    long now = CUSTOM_MILLIS;
+    uint32_t now = CUSTOM_MILLIS;   // unsigned: deltas stay correct across the millis() wrap
     if (!(this->wantedSettings.hasChanged) || (now - this->wantedSettings.lastChange < this->debounce_delay_)) {
         return;
     }
@@ -36,7 +37,7 @@ void CN105Climate::checkPendingWantedRunStates() {
         return;
     }
 
-    long now = CUSTOM_MILLIS;
+    uint32_t now = CUSTOM_MILLIS;   // unsigned: deltas stay correct across the millis() wrap
     if (!(this->wantedRunStates.hasChanged) || (now - this->wantedRunStates.lastChange < this->debounce_delay_)) {
         return;
     }
